@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReLimb: Recovering Locomotion After Limb Loss with One Policy on a Wheel-Legged Robot</title>
+<meta name="description" content="One policy, reading only proprioception, keeps a wheel-legged robot moving on command after it loses a wheel, a lower leg, a whole leg, or the power to a leg. Simulation, sim-to-sim and hardware results.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/LibertinusSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=20261201">
+</head>
+<body>
+<a class="skip" href="#film">Skip to the film</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">ReLimb</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#top">Film</a></li>
+        <li><a href="#framework">Framework</a></li>
+        <li><a href="#atlas">Simulation</a></li>
+        <li><a href="#sim2sim">Sim-to-sim</a></li>
+        <li><a href="#hardware">Hardware</a></li>
+        <li><a href="#try">Try it</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============================================================ hero + film -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-title">
+        <h1>ReLimb</h1>
+        <p class="subtitle">Recovering Locomotion After Limb Loss with One Policy on a Wheel-Legged Robot</p>
+        <p class="lede">One policy, reading only proprioception, keeps a wheel-legged robot moving on command after it loses a wheel, a lower leg, a whole leg, or the power to a leg.</p>
+      </div>
+      <div class="hero-film">
+        <div class="film" id="film" aria-label="Film: simulation and hardware, 4 min 26 s, narrated">
+          <div class="film-stage">
+            <video class="film-v is-active" playsinline preload="none"></video>
+            <video class="film-v" playsinline preload="none"></video>
+            <button class="film-cover" type="button" aria-label="Play the film">
+              <img src="assets/poster/film.jpg" alt="" width="1280" height="720">
+              <span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Play the film &middot; 4:26 &middot; sound on</span>
+            </button>
+          </div>
+          <div class="film-bar">
+            <button class="fb-play" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" fill="currentColor"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor" style="display:none"/></svg></button>
+            <span class="fb-time" aria-live="off">0:00 / 4:26</span>
+            <div class="fb-track"><input type="range" min="0" max="265.8" step="0.1" value="0" aria-label="Seek within the film"><div class="fb-ticks" aria-hidden="true"></div></div>
+            <button class="fb-mute" type="button" aria-label="Mute"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="i-vol" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><path class="i-muted" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="display:none"/></svg></button>
+            <button class="fb-full" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg></button>
+          </div>
+          <ol class="film-chapters" aria-label="Chapters"></ol>
+        </div>
+        <noscript><p class="film-note">The film is split into six parts: <a href="assets/video/film_1.mp4">1</a> <a href="assets/video/film_2.mp4">2</a> <a href="assets/video/film_3.mp4">3</a> <a href="assets/video/film_4.mp4">4</a> <a href="assets/video/film_5.mp4">5</a> <a href="assets/video/film_6.mp4">6</a>.</p></noscript>
+      </div>
+      <ul class="facts">
+          <li><strong>97.3%</strong><span>of episodes upright and moving as commanded, across 448 damage conditions in simulation</span></li>
+          <li><strong>22</strong><span>hardware trials without a fall, eight of them with a leg&rsquo;s cable pulled mid-drive</span></li>
+          <li><strong>Left only</strong><span>single-leg damage in training; the same damage on the right is never seen, and the policy handles it all the same</span></li>
+        </ul>
+    </div>
+    <div class="index" id="damage-index" aria-label="Browse by damage"><span>Browse by damage</span></div>
+  </div>
+</section>
+
+<!-- ============================================================ framework -->
+<section class="band paper-2" id="framework">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="num">i.</p><h2>Framework</h2></div>
+      <p>One network, one set of weights, from the intact robot to whatever body is left.</p>
+    </div>
+    <figure class="figure" style="margin:0">
+      <img src="assets/img/framework.png" alt="ReLimb framework: training in simulation with a privileged teacher that withdraws; at deployment only the frozen student policy runs on the robot." width="2857" height="1299" loading="lazy">
+    </figure>
+    <p class="figure-text">A single network reads the last 0.1&nbsp;s of proprioception, including the online flag each motor reports, and outputs twelve joint targets and four wheel-speed targets. Left&ndash;right symmetry is built into the network, so single-leg damage trained on the left carries over to the untrained right. In training, a privileged teacher learns from scratch, shares control in the hardest cases, then steps away: no imitation, no distillation.</p>
+  </div>
+</section>
+
+<!-- ============================================================ simulation atlas -->
+<section class="band" id="atlas">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="num">ii.</p><h2>An atlas of damage</h2></div>
+      <p>Each clip replays one logged evaluation episode of the same frozen policy. Damage strikes while the robot drives or is there from the first step; the commands are the same as for the intact robot.</p>
+    </div>
+    <div class="legend" aria-label="Colour key">
+      <span><i style="background:var(--cut)"></i>what is left of a cut leg</span>
+      <span><i style="background:var(--unpowered)"></i>unpowered leg</span>
+      <span><i style="background:var(--limp)"></i>limp leg, no fault signal</span>
+      <span><i style="background:#b2182b;border-radius:50%"></i>a non-wheel part touching the ground</span>
+    </div>
+    <div class="filters" role="group" aria-label="Filter the atlas"></div>
+    <div class="grid three" id="atlas-grid"></div>
+
+    <div class="sub"><h3>Long exposures</h3><p>Poses from a single episode, older ones fainter.</p></div>
+    <div class="stills" id="atlas-stills"></div>
+  </div>
+</section>
+
+<!-- ============================================================ sim-to-sim -->
+<section class="band paper-2" id="sim2sim">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="num">iii.</p><h2>Sim-to-sim</h2></div>
+      <p>Training runs in MuJoCo Warp. Here the very weights that drive the real robot run in standard MuJoCo on a CPU, through the robot&rsquo;s deployment interface. Each run drives forward at 0.3&nbsp;m/s, takes its damage, and reverses on command.</p>
+    </div>
+    <div class="grid three" id="s2s-grid"></div>
+  </div>
+</section>
+
+<!-- ============================================================ hardware -->
+<section class="band ink" id="hardware">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="num">iv.</p><h2>On the real robot</h2></div>
+      <p>The same policy, unchanged, on the physical robot. Wheels and lower legs come off, cables are pulled mid-drive, a grinder cuts a leg. Playback speed is marked in each clip.</p>
+    </div>
+    <div class="hw-facts">
+      <div><strong>22</strong><span>hardware trials, no falls</span></div>
+      <div><strong>8</strong><span>cables pulled while driving, each leg twice</span></div>
+      <div><strong>2</strong><span>grinder cuts through one leg</span></div>
+      <div><strong>0</strong><span>single-leg damage on the right side seen in training</span></div>
+    </div>
+    <div id="hw-groups"></div>
+  </div>
+</section>
+
+<!-- ============================================================ interactive -->
+<section class="band" id="try">
+  <div class="wrap">
+    <div class="try">
+      <div>
+        <p class="num">v.</p>
+        <h2>Break it yourself</h2>
+        <p>Pick a leg, choose the damage, and drive. The policy runs live in MuJoCo, right in your browser.</p>
+        <div class="actions">
+          <a class="btn primary" href="interactive/index.html">Launch the interactive simulator <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <button class="btn" type="button" id="try-preview">Preview on this page</button>
+        </div>
+      </div>
+      <div class="try-frame" id="try-frame">
+        <img src="assets/img/try_preview.jpg" alt="The interactive simulator: a wheel-legged robot in MuJoCo with a damage panel" width="1280" height="720" loading="lazy">
+        <p class="cap">Opens in its own page. The preview loads the simulator here.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>ReLimb</span>
+    <span>Simulation clips are marked as such; hardware clips show their playback speed.</span>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged media">
+  <button class="lb-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <div class="lb-media"></div>
+  <div class="lb-text"><h4></h4><p class="lb-meta"></p><p class="lb-note"></p></div>
+</dialog>
+
+<script src="assets/js/site.js?v=20261201" defer></script>
+</body>
+</html>
