@@ -60,6 +60,9 @@ p { margin: 0; }
 .hero h1 { font-size: clamp(52px, 8vw, 96px); line-height: 0.95; letter-spacing: -0.02em; }
 .hero .subtitle { font: 400 clamp(22px, 2.6vw, 31px)/1.18 var(--serif); margin-top: 14px; color: #f4f1ea; max-width: 26ch; }
 .hero .lede { margin-top: 22px; font-size: clamp(17px, 1.5vw, 19px); color: #d4d2cc; max-width: 46ch; }
+.hero-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.hero .btn:not(.primary) { border-color: #5a5e66; color: var(--on-ink); }
+.hero .btn:not(.primary):hover { border-color: var(--on-ink); }
 .facts { list-style: none; padding: 0; margin: 28px 0 0; align-self: start; display: grid; gap: 14px; border-top: 1px solid var(--ink-line); padding-top: 20px; }
 .facts li { display: grid; grid-template-columns: 8.2em minmax(0, 1fr); gap: 14px; align-items: baseline; font-size: 15px; color: var(--on-ink-muted); }
 .facts strong { font: 400 30px/1 var(--serif); color: var(--on-ink); white-space: nowrap; }
@@ -207,6 +210,8 @@ dialog.lightbox::backdrop { background: rgba(8, 9, 10, 0.86); }
 .lb-close svg { width: 18px; height: 18px; }
 
 @media (max-width: 639px) {
+  .hero-links { margin-top: 18px; gap: 10px; }
+  .hero-links .btn { padding: 10px 16px; font-size: 15px; }
   body { font-size: 16px; }
   .hero h1 { font-size: 46px; }
   .facts { margin-top: 0; }
